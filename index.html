@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelForge · QR, Barcode & OCR studio</title>
+    <!-- QR & Barcode libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode/dist/JsBarcode.all.min.js"></script>
+    <!-- Tesseract.js for OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glass-card">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <h2>
+            <i class="fas fa-qrcode"></i> AiTools Studio
+        </h2>
+       
+    </div>
+    <div class="sub">
+        <i class="fas fa-pencil-alt" style="margin-right: 8px;"></i> Type, upload an image to extract text, then convert digits or generate codes.
+    </div>
+
+    <!-- input panel -->
+    <div class="input-panel">
+        <input type="text" id="textInput" class="text-field" placeholder="Type link or text here..." value="Store #99 - 2025">
+
+        <div class="button-grid">
+            <button class="btn btn-primary" onclick="generateQR()"><i class="fas fa-qrcode"></i> Generate QR</button>
+            <button class="btn btn-primary" onclick="generateBarcode()"><i class="fas fa-barcode"></i> Generate Barcode</button>
+        </div>
+
+        <!-- Digit conversion row (EN, CH, KH) -->
+        <div class="lang-row">
+            <span class="lang-label"><i class="fas fa-regular fa-flag"></i> convert digits</span>
+            <button class="btn btn-special" onclick="convertEN()" title="Convert to Latin digits"><i class="fas fa-font"></i> EN</button>
+            <button class="btn btn-special" onclick="convertCH()" title="Convert digits to Chinese numerals"><i class="fas fa-language"></i> 中文</button>
+            <button class="btn btn-special" onclick="convertKH()" title="Convert digits to Khmer numerals"><i class="fas fa-language"></i> ខ្មែរ</button>
+        </div>
+
+        <!-- OCR upload section -->
+        <div class="ocr-area">
+            <label for="fileInput" class="file-label"><i class="fas fa-cloud-upload-alt"></i> Choose image</label>
+            <input type="file" id="fileInput" accept="image/*" onchange="handleImageUpload(event)">
+            <button class="btn btn-ocr" onclick="extractTextFromImage()"><i class="fas fa-magic"></i> Extract text</button>
+            <span id="ocrStatus"><i class="fas fa-info-circle"></i> No image loaded</span>
+        </div>
+
+        <!-- NEW: Image preview and copyable OCR result -->
+        <div id="previewContainer" class="preview-container" style="display: none;">
+            <div class="image-preview-box">
+                <img id="imagePreview" src="#" alt="Preview">
+            </div>
+            <div class="ocr-result-box">
+                <textarea id="ocrResultText" rows="2" placeholder="Extracted text will appear here..." readonly></textarea>
+                <button class="copy-btn" onclick="copyOcrResult()"><i class="far fa-copy"></i> Copy text</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- output cards with download -->
+    <div class="output-section">
+        <!-- QR card -->
+        <div class="output-card">
+            <div class="output-header">
+                <i class="fas fa-qrcode" style="color:#3b82f6;"></i> QR Code
+            </div>
+            <div id="qrcode" class="qr-container">
+                <!-- qr canvas dynamically inserted -->
+            </div>
+            <button class="download-btn" onclick="downloadQR()"><i class="fas fa-download"></i> Download QR (PNG)</button>
+        </div>
+
+        <!-- Barcode card -->
+        <div class="output-card">
+            <div class="output-header">
+                <i class="fas fa-barcode" style="color:#10b981;"></i> Barcode
+            </div>
+            <div class="barcode-container">
+                <canvas id="barcode"></canvas>
+            </div>
+            <button class="download-btn" onclick="downloadBarcode()"><i class="fas fa-download"></i> Download Barcode (PNG)</button>
+        </div>
+    </div>
+    <hr>
+
+    <footer>
+        <i class="fas fa-magic"></i> AiTools Studio by ROTH DARO copyright 2026 <br> <h3>Contact Me</h3><a href="https://t.me/jiro_uvu_7" target="_blank">https://aitools.studio</a>
+    </footer>
+    <script src="script.js"></script>
+</div>
+</body>
+</html>
